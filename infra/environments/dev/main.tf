@@ -53,6 +53,10 @@ data "aws_lambda_function" "register_user" {
   function_name = var.register_user_lambda_function_name
 }
 
+data "aws_lambda_function" "get_user_dashboard" {
+  function_name = var.get_user_dashboard_lambda_function_name
+}
+
 module "http_api" {
   source     = "../../modules/http_api"
   api_name   = "${local.name_prefix}-api"
@@ -97,6 +101,10 @@ module "http_api" {
     "GET /balance" = {
       lambda_invoke_arn    = data.aws_lambda_function.get_user_balance.invoke_arn
       lambda_function_name = data.aws_lambda_function.get_user_balance.function_name
+    }
+    "GET /dashboard" = {
+      lambda_invoke_arn    = data.aws_lambda_function.get_user_dashboard.invoke_arn
+      lambda_function_name = data.aws_lambda_function.get_user_dashboard.function_name
     }
     "POST /users" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_user.invoke_arn

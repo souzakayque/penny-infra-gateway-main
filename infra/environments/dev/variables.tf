@@ -62,6 +62,11 @@ variable "get_user_balance_lambda_function_name" {
   default = "penny-python-get-user-balance-function"
 }
 
+variable "get_user_dashboard_lambda_function_name" {
+  type    = string
+  default = "penny-python-get-user-dashboard-function"
+}
+
 variable "register_user_lambda_function_name" {
   type    = string
   default = "penny-python-sign-up-function"
