@@ -71,3 +71,28 @@ variable "register_user_lambda_function_name" {
   type    = string
   default = "penny-python-sign-up-function"
 }
+
+variable "register_investment_lambda_function_name" {
+  type    = string
+  default = "penny-python-register-investment-function"
+}
+
+variable "get_user_investments_lambda_function_name" {
+  type    = string
+  default = "penny-python-get-user-investments-function"
+}
+
+variable "get_investment_lambda_function_name" {
+  type    = string
+  default = "penny-python-get-investment-function"
+}
+
+variable "update_investment_lambda_function_name" {
+  type    = string
+  default = "penny-python-update-investment-function"
+}
+
+variable "delete_investment_lambda_function_name" {
+  type    = string
+  default = "penny-python-delete-investment-function"
+}

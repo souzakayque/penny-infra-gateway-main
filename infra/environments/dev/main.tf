@@ -57,6 +57,26 @@ data "aws_lambda_function" "get_user_dashboard" {
   function_name = var.get_user_dashboard_lambda_function_name
 }
 
+data "aws_lambda_function" "register_investment" {
+  function_name = var.register_investment_lambda_function_name
+}
+
+data "aws_lambda_function" "get_user_investments" {
+  function_name = var.get_user_investments_lambda_function_name
+}
+
+data "aws_lambda_function" "get_investment" {
+  function_name = var.get_investment_lambda_function_name
+}
+
+data "aws_lambda_function" "update_investment" {
+  function_name = var.update_investment_lambda_function_name
+}
+
+data "aws_lambda_function" "delete_investment" {
+  function_name = var.delete_investment_lambda_function_name
+}
+
 module "http_api" {
   source     = "../../modules/http_api"
   api_name   = "${local.name_prefix}-api"
@@ -105,6 +125,26 @@ module "http_api" {
     "GET /dashboard" = {
       lambda_invoke_arn    = data.aws_lambda_function.get_user_dashboard.invoke_arn
       lambda_function_name = data.aws_lambda_function.get_user_dashboard.function_name
+    }
+    "POST /investments" = {
+      lambda_invoke_arn    = data.aws_lambda_function.register_investment.invoke_arn
+      lambda_function_name = data.aws_lambda_function.register_investment.function_name
+    }
+    "GET /investments" = {
+      lambda_invoke_arn    = data.aws_lambda_function.get_user_investments.invoke_arn
+      lambda_function_name = data.aws_lambda_function.get_user_investments.function_name
+    }
+    "GET /investments/{id_investment}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.get_investment.invoke_arn
+      lambda_function_name = data.aws_lambda_function.get_investment.function_name
+    }
+    "PUT /investments/{id_investment}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.update_investment.invoke_arn
+      lambda_function_name = data.aws_lambda_function.update_investment.function_name
+    }
+    "DELETE /investments/{id_investment}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.delete_investment.invoke_arn
+      lambda_function_name = data.aws_lambda_function.delete_investment.function_name
     }
     "POST /users" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_user.invoke_arn
