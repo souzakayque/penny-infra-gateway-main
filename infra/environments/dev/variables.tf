@@ -52,6 +52,21 @@ variable "get_user_budgets_lambda_function_name" {
   default = "penny-python-get-user-budgets-function"
 }
 
+variable "get_budget_lambda_function_name" {
+  type    = string
+  default = "penny-python-get-user-budget-function"
+}
+
+variable "update_budget_lambda_function_name" {
+  type    = string
+  default = "penny-python-update-budget-function"
+}
+
+variable "delete_budget_lambda_function_name" {
+  type    = string
+  default = "penny-python-delete-budget-function"
+}
+
 variable "get_user_transactions_lambda_function_name" {
   type    = string
   default = "penny-python-get-user-transactions-function"
