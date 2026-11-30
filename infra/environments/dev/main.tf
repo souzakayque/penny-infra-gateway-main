@@ -33,6 +33,14 @@ data "aws_lambda_function" "register_income" {
   function_name = var.register_income_lambda_function_name
 }
 
+data "aws_lambda_function" "get_income" {
+  function_name = var.get_income_lambda_function_name
+}
+
+data "aws_lambda_function" "update_income" {
+  function_name = var.update_income_lambda_function_name
+}
+
 data "aws_lambda_function" "register_budget" {
   function_name = var.register_budget_lambda_function_name
 }
@@ -117,6 +125,14 @@ module "http_api" {
     "POST /incomes" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_income.invoke_arn
       lambda_function_name = data.aws_lambda_function.register_income.function_name
+    }
+    "GET /incomes/{id_income}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.get_income.invoke_arn
+      lambda_function_name = data.aws_lambda_function.get_income.function_name
+    }
+    "PUT /incomes/{id_income}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.update_income.invoke_arn
+      lambda_function_name = data.aws_lambda_function.update_income.function_name
     }
     "POST /budgets" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_budget.invoke_arn

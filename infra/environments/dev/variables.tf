@@ -42,6 +42,16 @@ variable "register_income_lambda_function_name" {
   default = "penny-python-register-income-function"
 }
 
+variable "get_income_lambda_function_name" {
+  type    = string
+  default = "penny-python-get-income-function"
+}
+
+variable "update_income_lambda_function_name" {
+  type    = string
+  default = "penny-python-update-income-function"
+}
+
 variable "register_budget_lambda_function_name" {
   type    = string
   default = "penny-python-register-budget-function"
