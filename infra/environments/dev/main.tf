@@ -25,6 +25,18 @@ data "aws_lambda_function" "get_user_cards" {
   function_name = var.get_user_cards_lambda_function_name
 }
 
+data "aws_lambda_function" "update_card" {
+  function_name = var.update_card_lambda_function_name
+}
+
+data "aws_lambda_function" "delete_card" {
+  function_name = var.delete_card_lambda_function_name
+}
+
+data "aws_lambda_function" "get_user_invoices" {
+  function_name = var.get_user_invoices_lambda_function_name
+}
+
 data "aws_lambda_function" "register_expense" {
   function_name = var.register_expense_lambda_function_name
 }
@@ -117,6 +129,18 @@ module "http_api" {
     "GET /cards/{id_user}" = {
       lambda_invoke_arn    = data.aws_lambda_function.get_user_cards.invoke_arn
       lambda_function_name = data.aws_lambda_function.get_user_cards.function_name
+    }
+    "PUT /cards/account/{id_user_bank_account}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.update_card.invoke_arn
+      lambda_function_name = data.aws_lambda_function.update_card.function_name
+    }
+    "DELETE /cards/account/{id_user_bank_account}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.delete_card.invoke_arn
+      lambda_function_name = data.aws_lambda_function.delete_card.function_name
+    }
+    "GET /invoices" = {
+      lambda_invoke_arn    = data.aws_lambda_function.get_user_invoices.invoke_arn
+      lambda_function_name = data.aws_lambda_function.get_user_invoices.function_name
     }
     "POST /expenses" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_expense.invoke_arn

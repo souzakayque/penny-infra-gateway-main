@@ -37,6 +37,21 @@ variable "register_expense_lambda_function_name" {
   default = "penny-python-register-expense-function"
 }
 
+variable "update_card_lambda_function_name" {
+  type    = string
+  default = "penny-python-update-user-bank-card-function"
+}
+
+variable "delete_card_lambda_function_name" {
+  type    = string
+  default = "penny-python-delete-user-bank-card-function"
+}
+
+variable "get_user_invoices_lambda_function_name" {
+  type    = string
+  default = "penny-python-get-user-invoices-function"
+}
+
 variable "register_income_lambda_function_name" {
   type    = string
   default = "penny-python-register-income-function"
