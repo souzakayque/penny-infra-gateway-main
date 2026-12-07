@@ -52,6 +52,21 @@ variable "get_user_invoices_lambda_function_name" {
   default = "penny-python-get-user-invoices-function"
 }
 
+variable "get_user_expense_lambda_function_name" {
+  type    = string
+  default = "penny-python-get-user-expense-function"
+}
+
+variable "update_expense_lambda_function_name" {
+  type    = string
+  default = "penny-python-update-expense-function"
+}
+
+variable "delete_expense_lambda_function_name" {
+  type    = string
+  default = "penny-python-delete-expense-function"
+}
+
 variable "register_income_lambda_function_name" {
   type    = string
   default = "penny-python-register-income-function"
@@ -65,6 +80,11 @@ variable "get_income_lambda_function_name" {
 variable "update_income_lambda_function_name" {
   type    = string
   default = "penny-python-update-income-function"
+}
+
+variable "delete_income_lambda_function_name" {
+  type    = string
+  default = "penny-python-delete-income-function"
 }
 
 variable "register_budget_lambda_function_name" {

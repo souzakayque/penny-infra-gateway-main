@@ -41,6 +41,18 @@ data "aws_lambda_function" "register_expense" {
   function_name = var.register_expense_lambda_function_name
 }
 
+data "aws_lambda_function" "get_user_expense" {
+  function_name = var.get_user_expense_lambda_function_name
+}
+
+data "aws_lambda_function" "update_expense" {
+  function_name = var.update_expense_lambda_function_name
+}
+
+data "aws_lambda_function" "delete_expense" {
+  function_name = var.delete_expense_lambda_function_name
+}
+
 data "aws_lambda_function" "register_income" {
   function_name = var.register_income_lambda_function_name
 }
@@ -51,6 +63,10 @@ data "aws_lambda_function" "get_income" {
 
 data "aws_lambda_function" "update_income" {
   function_name = var.update_income_lambda_function_name
+}
+
+data "aws_lambda_function" "delete_income" {
+  function_name = var.delete_income_lambda_function_name
 }
 
 data "aws_lambda_function" "register_budget" {
@@ -146,6 +162,18 @@ module "http_api" {
       lambda_invoke_arn    = data.aws_lambda_function.register_expense.invoke_arn
       lambda_function_name = data.aws_lambda_function.register_expense.function_name
     }
+    "GET /expenses/{id_expense}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.get_user_expense.invoke_arn
+      lambda_function_name = data.aws_lambda_function.get_user_expense.function_name
+    }
+    "PUT /expenses/{id_expense}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.update_expense.invoke_arn
+      lambda_function_name = data.aws_lambda_function.update_expense.function_name
+    }
+    "DELETE /expenses/{id_expense}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.delete_expense.invoke_arn
+      lambda_function_name = data.aws_lambda_function.delete_expense.function_name
+    }
     "POST /incomes" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_income.invoke_arn
       lambda_function_name = data.aws_lambda_function.register_income.function_name
@@ -157,6 +185,10 @@ module "http_api" {
     "PUT /incomes/{id_income}" = {
       lambda_invoke_arn    = data.aws_lambda_function.update_income.invoke_arn
       lambda_function_name = data.aws_lambda_function.update_income.function_name
+    }
+    "DELETE /incomes/{id_income}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.delete_income.invoke_arn
+      lambda_function_name = data.aws_lambda_function.delete_income.function_name
     }
     "POST /budgets" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_budget.invoke_arn
