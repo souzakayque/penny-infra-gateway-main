@@ -125,6 +125,14 @@ data "aws_lambda_function" "delete_investment" {
   function_name = var.delete_investment_lambda_function_name
 }
 
+data "aws_lambda_function" "get_user" {
+  function_name = var.get_user_lambda_function_name
+}
+
+data "aws_lambda_function" "update_user" {
+  function_name = var.update_user_lambda_function_name
+}
+
 module "http_api" {
   source     = "../../modules/http_api"
   api_name   = "${local.name_prefix}-api"
@@ -245,6 +253,14 @@ module "http_api" {
     "POST /users" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_user.invoke_arn
       lambda_function_name = data.aws_lambda_function.register_user.function_name
+    }
+    "GET /users/me" = {
+      lambda_invoke_arn    = data.aws_lambda_function.get_user.invoke_arn
+      lambda_function_name = data.aws_lambda_function.get_user.function_name
+    }
+    "PUT /users/me" = {
+      lambda_invoke_arn    = data.aws_lambda_function.update_user.invoke_arn
+      lambda_function_name = data.aws_lambda_function.update_user.function_name
     }
   }
 }

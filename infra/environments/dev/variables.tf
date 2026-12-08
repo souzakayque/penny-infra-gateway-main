@@ -156,3 +156,13 @@ variable "delete_investment_lambda_function_name" {
   type    = string
   default = "penny-python-delete-investment-function"
 }
+
+variable "get_user_lambda_function_name" {
+  type    = string
+  default = "penny-python-get-user-function"
+}
+
+variable "update_user_lambda_function_name" {
+  type    = string
+  default = "penny-python-update-user-function"
+}
