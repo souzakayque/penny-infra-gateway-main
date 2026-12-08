@@ -166,3 +166,13 @@ variable "update_user_lambda_function_name" {
   type    = string
   default = "penny-python-update-user-function"
 }
+
+variable "update_user_photo_lambda_function_name" {
+  type    = string
+  default = "penny-python-update-user-photo-function"
+}
+
+variable "delete_user_photo_lambda_function_name" {
+  type    = string
+  default = "penny-python-delete-user-photo-function"
+}
