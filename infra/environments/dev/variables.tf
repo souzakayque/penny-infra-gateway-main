@@ -167,6 +167,11 @@ variable "update_user_lambda_function_name" {
   default = "penny-python-update-user-function"
 }
 
+variable "update_user_theme_lambda_function_name" {
+  type    = string
+  default = "penny-python-update-user-theme-function"
+}
+
 variable "update_user_photo_lambda_function_name" {
   type    = string
   default = "penny-python-update-user-photo-function"

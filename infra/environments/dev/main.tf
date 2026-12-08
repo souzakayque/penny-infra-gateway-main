@@ -133,6 +133,10 @@ data "aws_lambda_function" "update_user" {
   function_name = var.update_user_lambda_function_name
 }
 
+data "aws_lambda_function" "update_user_theme" {
+  function_name = var.update_user_theme_lambda_function_name
+}
+
 data "aws_lambda_function" "update_user_photo" {
   function_name = var.update_user_photo_lambda_function_name
 }
@@ -269,6 +273,10 @@ module "http_api" {
     "PUT /users/me" = {
       lambda_invoke_arn    = data.aws_lambda_function.update_user.invoke_arn
       lambda_function_name = data.aws_lambda_function.update_user.function_name
+    }
+    "PUT /users/me/theme" = {
+      lambda_invoke_arn    = data.aws_lambda_function.update_user_theme.invoke_arn
+      lambda_function_name = data.aws_lambda_function.update_user_theme.function_name
     }
     "PUT /users/me/photo" = {
       lambda_invoke_arn    = data.aws_lambda_function.update_user_photo.invoke_arn
