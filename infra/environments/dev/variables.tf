@@ -152,6 +152,11 @@ variable "update_investment_lambda_function_name" {
   default = "penny-python-update-investment-function"
 }
 
+variable "update_investment_allocation_lambda_function_name" {
+  type    = string
+  default = "penny-python-update-investment-allocation-function"
+}
+
 variable "delete_investment_lambda_function_name" {
   type    = string
   default = "penny-python-delete-investment-function"
