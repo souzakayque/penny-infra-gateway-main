@@ -121,6 +121,10 @@ data "aws_lambda_function" "update_investment" {
   function_name = var.update_investment_lambda_function_name
 }
 
+data "aws_lambda_function" "update_investment_allocation" {
+  function_name = var.update_investment_allocation_lambda_function_name
+}
+
 data "aws_lambda_function" "delete_investment" {
   function_name = var.delete_investment_lambda_function_name
 }
@@ -257,6 +261,10 @@ module "http_api" {
     "PUT /investments/{id_investment}" = {
       lambda_invoke_arn    = data.aws_lambda_function.update_investment.invoke_arn
       lambda_function_name = data.aws_lambda_function.update_investment.function_name
+    }
+    "PUT /investments/allocation" = {
+      lambda_invoke_arn    = data.aws_lambda_function.update_investment_allocation.invoke_arn
+      lambda_function_name = data.aws_lambda_function.update_investment_allocation.function_name
     }
     "DELETE /investments/{id_investment}" = {
       lambda_invoke_arn    = data.aws_lambda_function.delete_investment.invoke_arn
