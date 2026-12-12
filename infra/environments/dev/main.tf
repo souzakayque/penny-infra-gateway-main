@@ -53,6 +53,14 @@ data "aws_lambda_function" "delete_expense" {
   function_name = var.delete_expense_lambda_function_name
 }
 
+data "aws_lambda_function" "register_invoice_payment" {
+  function_name = var.register_invoice_payment_lambda_function_name
+}
+
+data "aws_lambda_function" "delete_invoice_payment" {
+  function_name = var.delete_invoice_payment_lambda_function_name
+}
+
 data "aws_lambda_function" "register_income" {
   function_name = var.register_income_lambda_function_name
 }
@@ -197,6 +205,14 @@ module "http_api" {
     "DELETE /expenses/{id_expense}" = {
       lambda_invoke_arn    = data.aws_lambda_function.delete_expense.invoke_arn
       lambda_function_name = data.aws_lambda_function.delete_expense.function_name
+    }
+    "POST /invoices/payments" = {
+      lambda_invoke_arn    = data.aws_lambda_function.register_invoice_payment.invoke_arn
+      lambda_function_name = data.aws_lambda_function.register_invoice_payment.function_name
+    }
+    "DELETE /invoices/payments/{id_invoice_payment}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.delete_invoice_payment.invoke_arn
+      lambda_function_name = data.aws_lambda_function.delete_invoice_payment.function_name
     }
     "POST /incomes" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_income.invoke_arn

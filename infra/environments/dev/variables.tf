@@ -67,6 +67,16 @@ variable "delete_expense_lambda_function_name" {
   default = "penny-python-delete-expense-function"
 }
 
+variable "register_invoice_payment_lambda_function_name" {
+  type    = string
+  default = "penny-python-register-invoice-payment-function"
+}
+
+variable "delete_invoice_payment_lambda_function_name" {
+  type    = string
+  default = "penny-python-delete-invoice-payment-function"
+}
+
 variable "register_income_lambda_function_name" {
   type    = string
   default = "penny-python-register-income-function"
