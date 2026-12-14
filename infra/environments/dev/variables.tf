@@ -67,6 +67,16 @@ variable "delete_expense_lambda_function_name" {
   default = "penny-python-delete-expense-function"
 }
 
+variable "register_invoice_payment_lambda_function_name" {
+  type    = string
+  default = "penny-python-register-invoice-payment-function"
+}
+
+variable "delete_invoice_payment_lambda_function_name" {
+  type    = string
+  default = "penny-python-delete-invoice-payment-function"
+}
+
 variable "register_income_lambda_function_name" {
   type    = string
   default = "penny-python-register-income-function"
@@ -160,6 +170,16 @@ variable "update_investment_allocation_lambda_function_name" {
 variable "delete_investment_lambda_function_name" {
   type    = string
   default = "penny-python-delete-investment-function"
+}
+
+variable "register_investment_deposit_lambda_function_name" {
+  type    = string
+  default = "penny-python-register-investment-deposit-function"
+}
+
+variable "register_investment_withdrawal_lambda_function_name" {
+  type    = string
+  default = "penny-python-register-investment-withdrawal-function"
 }
 
 variable "get_user_lambda_function_name" {

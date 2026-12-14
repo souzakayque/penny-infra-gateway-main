@@ -53,6 +53,14 @@ data "aws_lambda_function" "delete_expense" {
   function_name = var.delete_expense_lambda_function_name
 }
 
+data "aws_lambda_function" "register_invoice_payment" {
+  function_name = var.register_invoice_payment_lambda_function_name
+}
+
+data "aws_lambda_function" "delete_invoice_payment" {
+  function_name = var.delete_invoice_payment_lambda_function_name
+}
+
 data "aws_lambda_function" "register_income" {
   function_name = var.register_income_lambda_function_name
 }
@@ -129,6 +137,14 @@ data "aws_lambda_function" "delete_investment" {
   function_name = var.delete_investment_lambda_function_name
 }
 
+data "aws_lambda_function" "register_investment_deposit" {
+  function_name = var.register_investment_deposit_lambda_function_name
+}
+
+data "aws_lambda_function" "register_investment_withdrawal" {
+  function_name = var.register_investment_withdrawal_lambda_function_name
+}
+
 data "aws_lambda_function" "get_user" {
   function_name = var.get_user_lambda_function_name
 }
@@ -197,6 +213,14 @@ module "http_api" {
     "DELETE /expenses/{id_expense}" = {
       lambda_invoke_arn    = data.aws_lambda_function.delete_expense.invoke_arn
       lambda_function_name = data.aws_lambda_function.delete_expense.function_name
+    }
+    "POST /invoices/payments" = {
+      lambda_invoke_arn    = data.aws_lambda_function.register_invoice_payment.invoke_arn
+      lambda_function_name = data.aws_lambda_function.register_invoice_payment.function_name
+    }
+    "DELETE /invoices/payments/{id_invoice_payment}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.delete_invoice_payment.invoke_arn
+      lambda_function_name = data.aws_lambda_function.delete_invoice_payment.function_name
     }
     "POST /incomes" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_income.invoke_arn
@@ -269,6 +293,14 @@ module "http_api" {
     "DELETE /investments/{id_investment}" = {
       lambda_invoke_arn    = data.aws_lambda_function.delete_investment.invoke_arn
       lambda_function_name = data.aws_lambda_function.delete_investment.function_name
+    }
+    "POST /investments/{id_investment}/deposits" = {
+      lambda_invoke_arn    = data.aws_lambda_function.register_investment_deposit.invoke_arn
+      lambda_function_name = data.aws_lambda_function.register_investment_deposit.function_name
+    }
+    "POST /investments/{id_investment}/withdrawals" = {
+      lambda_invoke_arn    = data.aws_lambda_function.register_investment_withdrawal.invoke_arn
+      lambda_function_name = data.aws_lambda_function.register_investment_withdrawal.function_name
     }
     "POST /users" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_user.invoke_arn
