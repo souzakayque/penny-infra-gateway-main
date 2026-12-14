@@ -137,6 +137,14 @@ data "aws_lambda_function" "delete_investment" {
   function_name = var.delete_investment_lambda_function_name
 }
 
+data "aws_lambda_function" "register_investment_deposit" {
+  function_name = var.register_investment_deposit_lambda_function_name
+}
+
+data "aws_lambda_function" "register_investment_withdrawal" {
+  function_name = var.register_investment_withdrawal_lambda_function_name
+}
+
 data "aws_lambda_function" "get_user" {
   function_name = var.get_user_lambda_function_name
 }
@@ -285,6 +293,14 @@ module "http_api" {
     "DELETE /investments/{id_investment}" = {
       lambda_invoke_arn    = data.aws_lambda_function.delete_investment.invoke_arn
       lambda_function_name = data.aws_lambda_function.delete_investment.function_name
+    }
+    "POST /investments/{id_investment}/deposits" = {
+      lambda_invoke_arn    = data.aws_lambda_function.register_investment_deposit.invoke_arn
+      lambda_function_name = data.aws_lambda_function.register_investment_deposit.function_name
+    }
+    "POST /investments/{id_investment}/withdrawals" = {
+      lambda_invoke_arn    = data.aws_lambda_function.register_investment_withdrawal.invoke_arn
+      lambda_function_name = data.aws_lambda_function.register_investment_withdrawal.function_name
     }
     "POST /users" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_user.invoke_arn

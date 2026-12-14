@@ -172,6 +172,16 @@ variable "delete_investment_lambda_function_name" {
   default = "penny-python-delete-investment-function"
 }
 
+variable "register_investment_deposit_lambda_function_name" {
+  type    = string
+  default = "penny-python-register-investment-deposit-function"
+}
+
+variable "register_investment_withdrawal_lambda_function_name" {
+  type    = string
+  default = "penny-python-register-investment-withdrawal-function"
+}
+
 variable "get_user_lambda_function_name" {
   type    = string
   default = "penny-python-get-user-function"
