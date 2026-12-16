@@ -216,3 +216,33 @@ variable "login_google_lambda_function_name" {
   type    = string
   default = "penny-python-login-google-function"
 }
+
+variable "request_password_reset_lambda_function_name" {
+  type    = string
+  default = "penny-python-request-password-reset-function"
+}
+
+variable "confirm_password_reset_lambda_function_name" {
+  type    = string
+  default = "penny-python-confirm-password-reset-function"
+}
+
+variable "create_subscription_lambda_function_name" {
+  type    = string
+  default = "penny-python-create-subscription-function"
+}
+
+variable "cancel_subscription_lambda_function_name" {
+  type    = string
+  default = "penny-python-cancel-subscription-function"
+}
+
+variable "sync_subscription_lambda_function_name" {
+  type    = string
+  default = "penny-python-sync-subscription-function"
+}
+
+variable "payment_webhook_lambda_function_name" {
+  type    = string
+  default = "penny-python-payment-webhook-function"
+}
