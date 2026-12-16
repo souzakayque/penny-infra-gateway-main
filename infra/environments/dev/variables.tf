@@ -206,3 +206,13 @@ variable "delete_user_photo_lambda_function_name" {
   type    = string
   default = "penny-python-delete-user-photo-function"
 }
+
+variable "delete_user_lambda_function_name" {
+  type    = string
+  default = "penny-python-delete-user-function"
+}
+
+variable "login_google_lambda_function_name" {
+  type    = string
+  default = "penny-python-login-google-function"
+}

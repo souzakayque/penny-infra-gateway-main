@@ -165,6 +165,14 @@ data "aws_lambda_function" "delete_user_photo" {
   function_name = var.delete_user_photo_lambda_function_name
 }
 
+data "aws_lambda_function" "delete_user" {
+  function_name = var.delete_user_lambda_function_name
+}
+
+data "aws_lambda_function" "login_google" {
+  function_name = var.login_google_lambda_function_name
+}
+
 module "http_api" {
   source     = "../../modules/http_api"
   api_name   = "${local.name_prefix}-api"
@@ -325,6 +333,14 @@ module "http_api" {
     "DELETE /users/me/photo" = {
       lambda_invoke_arn    = data.aws_lambda_function.delete_user_photo.invoke_arn
       lambda_function_name = data.aws_lambda_function.delete_user_photo.function_name
+    }
+    "POST /auth/google" = {
+      lambda_invoke_arn    = data.aws_lambda_function.login_google.invoke_arn
+      lambda_function_name = data.aws_lambda_function.login_google.function_name
+    }
+    "DELETE /users/me" = {
+      lambda_invoke_arn    = data.aws_lambda_function.delete_user.invoke_arn
+      lambda_function_name = data.aws_lambda_function.delete_user.function_name
     }
   }
 }
