@@ -173,6 +173,30 @@ data "aws_lambda_function" "login_google" {
   function_name = var.login_google_lambda_function_name
 }
 
+data "aws_lambda_function" "request_password_reset" {
+  function_name = var.request_password_reset_lambda_function_name
+}
+
+data "aws_lambda_function" "confirm_password_reset" {
+  function_name = var.confirm_password_reset_lambda_function_name
+}
+
+data "aws_lambda_function" "create_subscription" {
+  function_name = var.create_subscription_lambda_function_name
+}
+
+data "aws_lambda_function" "cancel_subscription" {
+  function_name = var.cancel_subscription_lambda_function_name
+}
+
+data "aws_lambda_function" "sync_subscription" {
+  function_name = var.sync_subscription_lambda_function_name
+}
+
+data "aws_lambda_function" "payment_webhook" {
+  function_name = var.payment_webhook_lambda_function_name
+}
+
 module "http_api" {
   source     = "../../modules/http_api"
   api_name   = "${local.name_prefix}-api"
@@ -337,6 +361,30 @@ module "http_api" {
     "POST /auth/google" = {
       lambda_invoke_arn    = data.aws_lambda_function.login_google.invoke_arn
       lambda_function_name = data.aws_lambda_function.login_google.function_name
+    }
+    "POST /auth/password-reset" = {
+      lambda_invoke_arn    = data.aws_lambda_function.request_password_reset.invoke_arn
+      lambda_function_name = data.aws_lambda_function.request_password_reset.function_name
+    }
+    "POST /auth/password-reset/confirm" = {
+      lambda_invoke_arn    = data.aws_lambda_function.confirm_password_reset.invoke_arn
+      lambda_function_name = data.aws_lambda_function.confirm_password_reset.function_name
+    }
+    "POST /subscriptions" = {
+      lambda_invoke_arn    = data.aws_lambda_function.create_subscription.invoke_arn
+      lambda_function_name = data.aws_lambda_function.create_subscription.function_name
+    }
+    "DELETE /subscriptions/me" = {
+      lambda_invoke_arn    = data.aws_lambda_function.cancel_subscription.invoke_arn
+      lambda_function_name = data.aws_lambda_function.cancel_subscription.function_name
+    }
+    "POST /subscriptions/sync" = {
+      lambda_invoke_arn    = data.aws_lambda_function.sync_subscription.invoke_arn
+      lambda_function_name = data.aws_lambda_function.sync_subscription.function_name
+    }
+    "POST /webhooks/mercadopago" = {
+      lambda_invoke_arn    = data.aws_lambda_function.payment_webhook.invoke_arn
+      lambda_function_name = data.aws_lambda_function.payment_webhook.function_name
     }
     "DELETE /users/me" = {
       lambda_invoke_arn    = data.aws_lambda_function.delete_user.invoke_arn
