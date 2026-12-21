@@ -37,6 +37,11 @@ variable "register_expense_lambda_function_name" {
   default = "penny-python-register-expense-function"
 }
 
+variable "register_expense_batch_lambda_function_name" {
+  type    = string
+  default = "penny-python-register-expense-batch-function"
+}
+
 variable "update_card_lambda_function_name" {
   type    = string
   default = "penny-python-update-user-bank-card-function"
@@ -190,6 +195,11 @@ variable "get_user_lambda_function_name" {
 variable "update_user_lambda_function_name" {
   type    = string
   default = "penny-python-update-user-function"
+}
+
+variable "send_support_message_lambda_function_name" {
+  type    = string
+  default = "penny-python-send-support-message-function"
 }
 
 variable "update_user_theme_lambda_function_name" {

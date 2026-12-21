@@ -41,6 +41,10 @@ data "aws_lambda_function" "register_expense" {
   function_name = var.register_expense_lambda_function_name
 }
 
+data "aws_lambda_function" "register_expense_batch" {
+  function_name = var.register_expense_batch_lambda_function_name
+}
+
 data "aws_lambda_function" "get_user_expense" {
   function_name = var.get_user_expense_lambda_function_name
 }
@@ -153,6 +157,10 @@ data "aws_lambda_function" "update_user" {
   function_name = var.update_user_lambda_function_name
 }
 
+data "aws_lambda_function" "send_support_message" {
+  function_name = var.send_support_message_lambda_function_name
+}
+
 data "aws_lambda_function" "update_user_theme" {
   function_name = var.update_user_theme_lambda_function_name
 }
@@ -233,6 +241,10 @@ module "http_api" {
     "POST /expenses" = {
       lambda_invoke_arn    = data.aws_lambda_function.register_expense.invoke_arn
       lambda_function_name = data.aws_lambda_function.register_expense.function_name
+    }
+    "POST /expenses/batch" = {
+      lambda_invoke_arn    = data.aws_lambda_function.register_expense_batch.invoke_arn
+      lambda_function_name = data.aws_lambda_function.register_expense_batch.function_name
     }
     "GET /expenses/{id_expense}" = {
       lambda_invoke_arn    = data.aws_lambda_function.get_user_expense.invoke_arn
@@ -345,6 +357,10 @@ module "http_api" {
     "PUT /users/me" = {
       lambda_invoke_arn    = data.aws_lambda_function.update_user.invoke_arn
       lambda_function_name = data.aws_lambda_function.update_user.function_name
+    }
+    "POST /support" = {
+      lambda_invoke_arn    = data.aws_lambda_function.send_support_message.invoke_arn
+      lambda_function_name = data.aws_lambda_function.send_support_message.function_name
     }
     "PUT /users/me/theme" = {
       lambda_invoke_arn    = data.aws_lambda_function.update_user_theme.invoke_arn
