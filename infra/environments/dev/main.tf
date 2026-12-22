@@ -161,6 +161,10 @@ data "aws_lambda_function" "send_support_message" {
   function_name = var.send_support_message_lambda_function_name
 }
 
+data "aws_lambda_function" "accept_terms" {
+  function_name = var.accept_terms_lambda_function_name
+}
+
 data "aws_lambda_function" "update_user_theme" {
   function_name = var.update_user_theme_lambda_function_name
 }
@@ -361,6 +365,10 @@ module "http_api" {
     "POST /support" = {
       lambda_invoke_arn    = data.aws_lambda_function.send_support_message.invoke_arn
       lambda_function_name = data.aws_lambda_function.send_support_message.function_name
+    }
+    "POST /users/me/terms" = {
+      lambda_invoke_arn    = data.aws_lambda_function.accept_terms.invoke_arn
+      lambda_function_name = data.aws_lambda_function.accept_terms.function_name
     }
     "PUT /users/me/theme" = {
       lambda_invoke_arn    = data.aws_lambda_function.update_user_theme.invoke_arn

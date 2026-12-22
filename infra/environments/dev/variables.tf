@@ -202,6 +202,11 @@ variable "send_support_message_lambda_function_name" {
   default = "penny-python-send-support-message-function"
 }
 
+variable "accept_terms_lambda_function_name" {
+  type    = string
+  default = "penny-python-accept-terms-function"
+}
+
 variable "update_user_theme_lambda_function_name" {
   type    = string
   default = "penny-python-update-user-theme-function"
