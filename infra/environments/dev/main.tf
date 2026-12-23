@@ -197,6 +197,14 @@ data "aws_lambda_function" "create_subscription" {
   function_name = var.create_subscription_lambda_function_name
 }
 
+data "aws_lambda_function" "create_pix_payment" {
+  function_name = var.create_pix_payment_lambda_function_name
+}
+
+data "aws_lambda_function" "get_pix_payment" {
+  function_name = var.get_pix_payment_lambda_function_name
+}
+
 data "aws_lambda_function" "cancel_subscription" {
   function_name = var.cancel_subscription_lambda_function_name
 }
@@ -397,6 +405,14 @@ module "http_api" {
     "POST /subscriptions" = {
       lambda_invoke_arn    = data.aws_lambda_function.create_subscription.invoke_arn
       lambda_function_name = data.aws_lambda_function.create_subscription.function_name
+    }
+    "POST /subscriptions/pix" = {
+      lambda_invoke_arn    = data.aws_lambda_function.create_pix_payment.invoke_arn
+      lambda_function_name = data.aws_lambda_function.create_pix_payment.function_name
+    }
+    "GET /subscriptions/pix/{id_pix_payment}" = {
+      lambda_invoke_arn    = data.aws_lambda_function.get_pix_payment.invoke_arn
+      lambda_function_name = data.aws_lambda_function.get_pix_payment.function_name
     }
     "DELETE /subscriptions/me" = {
       lambda_invoke_arn    = data.aws_lambda_function.cancel_subscription.invoke_arn

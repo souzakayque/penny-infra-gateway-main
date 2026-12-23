@@ -247,6 +247,16 @@ variable "create_subscription_lambda_function_name" {
   default = "penny-python-create-subscription-function"
 }
 
+variable "create_pix_payment_lambda_function_name" {
+  type    = string
+  default = "penny-python-create-pix-payment-function"
+}
+
+variable "get_pix_payment_lambda_function_name" {
+  type    = string
+  default = "penny-python-get-pix-payment-function"
+}
+
 variable "cancel_subscription_lambda_function_name" {
   type    = string
   default = "penny-python-cancel-subscription-function"
